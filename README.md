@@ -2,9 +2,22 @@
 
 UNC Charlotte · DTSC 2302 Modeling and Society · Neelesh Reddi and Anirudh Ramesh
 
-[Reserved-year results](results/final/overall.csv) · [Income-group accuracy](results/final/groups.csv)
+[Research poster (PDF)](docs/Research_Poster.pdf) · [Reserved-year results](results/final/overall.csv) · [Income-group accuracy](results/final/groups.csv)
 
 Across 92 eligible counties, the median typical-home-value-to-income ratio rose in every fixed income group from 2019 to 2024. The final evaluation tested 12 one-month forecasts per county, October 2025 through September 2026. The Ridge model using earlier home values and mortgage rates had mean county MAE of **$360.47**, versus **$719.59** for repeating the last value. Its MAPE averaged **0.251% in lower-income counties** and **0.082% in higher-income counties**. These results describe one year of retrospective index forecasts using a revised data vintage. Data Provided by Zillow Group.
+
+## What the results show
+
+| One-month forecasting approach | Average dollar miss |
+| --- | ---: |
+| Repeat the most recent value | $719.59 |
+| Ridge using county home-value history | $367.87 |
+| Ridge adding national mortgage rates | $360.47 |
+| AutoARIMA using county home-value history | $315.87 |
+
+Each county has equal weight. Adding rates improved Ridge by $7.40. AutoARIMA had the smallest overall error. For the planned comparison across income groups, Ridge with rates missed by $429.66 in lower-income counties and $297.93 in higher-income counties. These figures describe a smoothed county index. Individual sales and real-time forecasts require separate evaluation.
+
+[County affordability comparisons](results/development/affordability.csv) · [Monthly errors by income group](results/final/ridge_monthly.csv) · [Sensitivity to income-group boundaries](results/final/groups_sensitivity.csv)
 
 ## Reproduce scores directly from this checkout
 
