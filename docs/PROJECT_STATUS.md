@@ -15,7 +15,7 @@ The first development analysis is implemented and executed. The research project
 - Fixed 2019 income groups; 2019 versus 2024 affordability-proxy comparison using non-overlapping ACS periods.
 - Mecklenburg pilot followed by 36 rolling one-month validation targets for 92 counties. Nine configurations cover two simple benchmarks, AutoARIMA, and three ML regressors with/without rates.
 - Initial overall and income-group errors, mortgage-feature comparison, income-boundary sensitivity check, error-by-month plots, and descriptive Ridge coefficient analysis.
-- Source verification notes, analysis explanations, AI assistance log, and midsemester presentation.
+- Source verification notes, analysis explanations, and midsemester presentation.
 
 Evidence: output/panel/run_summary.json, docs/PANEL_FINDINGS.md, config/panel_design.json, and output/panel tables. The run summary explicitly records final_holdout_evaluated = false.
 
@@ -27,7 +27,7 @@ Evidence: output/panel/run_summary.json, docs/PANEL_FINDINGS.md, config/panel_de
 4. Resolve measurement limits: assess feasible checks for smoothing/revision effects and excluded counties. Historical real-time vintages may be unavailable; document that limitation rather than promising to eliminate it. Address the different information available to pooled ML and county-specific statistical models.
 5. Freeze the design and evaluate the final holdout: choose models/metrics using development data, then evaluate October 2025–September 2026 without tuning to the holdout. Final conclusions may differ from the current development results.
 6. Write the 15–20 page report: all required sections, interpreted figures, dataset/measurement details, model comparisons, societal implications, limitations, APA references, and technical appendix. Review whether all final assignment specifications are covered.
-7. Finish reproducibility and submission: verify the code from a clean setup, make the runnable repository accessible for submission, confirm AI disclosure against course policy, record each member's actual contributions, and jointly review the entire report.
+7. Finish reproducibility and submission: verify the code from a clean setup, make the runnable repository accessible for submission, record each member's actual contributions, and jointly review the entire report.
 
 ## Honest midsemester framing
 

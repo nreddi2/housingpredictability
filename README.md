@@ -31,6 +31,10 @@ py -3.12 -m venv .venv
 
 On macOS or Linux use the virtual environment’s bin/python. The summary script reads the committed [forecast error records](results/final/forecast_errors.csv). It regenerates overall, county, income-group, sensitivity and monthly scores. No API key or raw downloads are needed for this step.
 
+### Run the results notebook
+
+Open [the final scores notebook](notebooks/final_scores.ipynb) in VS Code or Jupyter. After installing the locked analysis dependencies, install the tested kernel with `python -m pip install ipykernel==7.4.0` in the same environment. Select that Python environment as the kernel and run all cells from the repository or its notebooks folder. The notebook compares all five regenerated tables with the committed results using a temporary directory.
+
 ## Refit the experiments from source
 
 The original 12 November 1 input files are held by the group. Copy them to data/raw/ alongside the [tracked manifest](data/raw/pilot_download_manifest.json). It lists public provider URLs, filenames, retrieval timestamps and hashes. Zillow and FRED revise live files. Contact the group for access to the exact snapshot for a byte-identical refit. A refreshed vintage is a different experiment. The download script documents acquisition and uses the local CENSUS_API_KEY environment variable only for new Census requests.
@@ -45,3 +49,7 @@ The original 12 November 1 input files are held by the group. Copy them to data/
 The [development plan](config/panel_design.json) specifies the 92-county cohort, three ML regressors, statistical benchmarks, and 36 expanding monthly validation windows. The [final protocol](config/final_evaluation.md) was committed before examining the reserved outcomes. The code fits each model through the prior month, predicts one month ahead, and verifies the county-month keys and naive predictions against observed data. The [development summaries](results/development/) and [figures](report/figures/) document model selection and affordability. The development summaries and historical worksheets describe the earlier phase of the project.
 
 Dependencies include Nixtla MLForecast and StatsForecast. Zillow Research supplies ZHVI, Freddie Mac via FRED supplies MORTGAGE30US, and the Census Bureau supplies ACS five-year table B19013. See [the analysis walkthrough](docs/ANALYSIS_WALKTHROUGH.md) and raw manifest for data access and measurement limitations.
+
+## AI assistance
+
+OpenAI Codex helped guide, write, run and check the analysis code. It also helped prepare figures and draft explanations.

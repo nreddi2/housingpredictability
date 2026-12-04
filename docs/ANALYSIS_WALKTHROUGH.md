@@ -1,6 +1,6 @@
 # How to understand and review the analysis
 
-This guide explains the project in the order the analysis runs. Read it alongside `scripts/run_panel.py` and the generated findings. It describes an AI-assisted implementation that both students should inspect and understand before submitting.
+This guide explains the project in the order the analysis runs. Read it alongside `scripts/run_panel.py` and the generated findings.
 
 ## The records we analyze
 

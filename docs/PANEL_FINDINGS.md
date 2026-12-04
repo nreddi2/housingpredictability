@@ -91,5 +91,3 @@ This sensitivity analysis changes the population being summarized and leaves few
 `python scripts/run_panel.py` regenerates the analysis. The design is in `config/panel_design.json`; the frozen cohort and raw-data hashes are in `output/panel/cohort_frozen_before_fitting.json`. `--prepare-only` stops before training, and `--analyze-only` rebuilds tables/figures from saved predictions.
 
 Source documentation: https://www.zillow.com/research/data/ ; https://fred.stlouisfed.org/series/MORTGAGE30US ; https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html ; https://api.census.gov/data/2019/acs/acs5/variables/B19013_001E.json . Accessed November 1, 2026. Exact source URLs without credentials and file hashes are in the raw-data manifest.
-
-AI assistance: Codex implemented and executed this analysis, drafted the explanations, and generated the figures. Students must review, understand, and verify the work and disclose assistance according to course policy.

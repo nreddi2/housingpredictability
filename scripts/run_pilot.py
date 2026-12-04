@@ -76,7 +76,6 @@ def prepare():
     assert pilot.y.notna().all() and (pilot.y > 0).all()
     assert pilot.ds.tolist() == pd.date_range(pilot.ds.min(), pilot.ds.max(), freq="ME").tolist()
     assert pilot[["mortgage_rate_lag1", "rate_change_lag1"]].notna().all().all()
-    # Explicitly verify rate alignment rather than trusting the column name.
     rate_lookup = monthly.set_index("ds").mortgage_rate
     expected = [rate_lookup.loc[d - pd.offsets.MonthEnd(1)] for d in pilot.ds]
     np.testing.assert_allclose(pilot.mortgage_rate_lag1, expected)

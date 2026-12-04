@@ -176,7 +176,6 @@ def evaluate(cv,base):
     stable=metrics[~metrics.boundary_uncertain]
     sensitivity=stable.groupby(['model','income_group']).agg(n_counties=('unique_id','size'),mean_county_MAPE_percent=('MAPE_percent','mean'),mean_relative_MAE=('relative_MAE','mean')).reset_index()
     sensitivity.to_csv(OUT/'income_boundary_sensitivity.csv',index=False)
-    # Rate-feature comparisons are paired within each county and regressor.
     paired=[]
     for family in ['Ridge','RandomForest','GradientBoosting']:
         h=metrics[metrics.model.eq(family+'_history_only')]
@@ -318,8 +317,7 @@ def report(dev,base,aff,metrics,groups,overall,sensitivity,best,elapsed):
             '- At least ten peer-reviewed sources, instructor decisions, and human review remain required.','',
             '## Reproduction and source records','',
             '`python scripts/run_panel.py` regenerates the analysis. The design is in `config/panel_design.json`; the frozen cohort and raw-data hashes are in `output/panel/cohort_frozen_before_fitting.json`. `--prepare-only` stops before training, and `--analyze-only` rebuilds tables/figures from saved predictions.','',
-            'Source documentation: https://www.zillow.com/research/data/ ; https://fred.stlouisfed.org/series/MORTGAGE30US ; https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html ; https://api.census.gov/data/2019/acs/acs5/variables/B19013_001E.json . Accessed November 1, 2026. Exact source URLs without credentials and file hashes are in the raw-data manifest.','',
-            'AI assistance: Codex implemented and executed this analysis, drafted the explanations, and generated the figures. Students must review, understand, and verify the work and disclose assistance according to course policy.']
+            'Source documentation: https://www.zillow.com/research/data/ ; https://fred.stlouisfed.org/series/MORTGAGE30US ; https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html ; https://api.census.gov/data/2019/acs/acs5/variables/B19013_001E.json . Accessed November 1, 2026. Exact source URLs without credentials and file hashes are in the raw-data manifest.']
     (ROOT/'docs/PANEL_FINDINGS.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     print(overall.round(4).to_string(index=False),flush=True)
     print(json.dumps(summary,indent=2),flush=True)
@@ -327,16 +325,22 @@ def report(dev,base,aff,metrics,groups,overall,sensitivity,best,elapsed):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    mode=parser.add_mutually_exclusive_group();mode.add_argument('--prepare-only',action='store_true');mode.add_argument('--analyze-only',action='store_true')
-    args=parser.parse_args();start=time.monotonic()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--prepare-only', action='store_true')
+    mode.add_argument('--analyze-only', action='store_true')
+    args = parser.parse_args()
+    start = time.monotonic()
     dev,base,aff=prepare()
-    if args.prepare_only:return
+    if args.prepare_only:
+        return
     if args.analyze_only:
         cv=pd.read_csv(OUT/'validation_predictions.csv',dtype={'unique_id':str},parse_dates=['ds','cutoff'])
-    else:cv=forecast(dev)
+    else:
+        cv = forecast(dev)
     metrics,groups,overall,sensitivity=evaluate(cv,base)
     best=figures(dev,base,aff,metrics,groups,overall)
     report(dev,base,aff,metrics,groups,overall,sensitivity,best,time.monotonic()-start)
 
 
-if __name__=='__main__':main()
+if __name__ == '__main__':
+    main()

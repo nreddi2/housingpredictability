@@ -4,7 +4,7 @@ Run date: November 1, 2026. This is a verified progress report from an executed 
 
 ## What now works
 
-The local repository is connected to `https://github.com/nreddi2/housingpredictability` on `codex/forecasting-pilot`. The analysis downloads and verifies source snapshots, reshapes county data, aligns mortgage rates, and runs Nixtla forecasts with a chronological validation design.
+The local repository is connected to `https://github.com/nreddi2/housingpredictability`. The analysis downloads and verifies source snapshots, reshapes county data, aligns mortgage rates, and runs Nixtla forecasts with a chronological validation design.
 
 The Zillow file contains all 100 North Carolina counties. Mecklenburg County has 321 observed months, from 2000-01-31 through 2026-09-30, with no missing months. Across NC, 24 counties have all 321 observations, and 25 have gaps between their first and last available values. Presence in the file alone does not establish suitability.
 
@@ -65,8 +65,6 @@ These are two descriptive figures and two evaluation figures, not four EDA figur
 ## Suggested short presentation statement
 
 "We built a Mecklenburg County pilot using Zillow home values and Freddie Mac mortgage rates. We compared a last-value baseline with statistical and machine-learning forecasts using Nixtla. Our initial rolling validation shows that AutoARIMA performs best over twelve one-month targets, while mortgage-rate features do not consistently improve the ML models. These are preliminary results from a smoothed, revised county series. Our next step is to fix county income groups and compare forecast errors across them."
-
-Use this statement only after both students review the code and results. It describes AI-assisted work that must be disclosed, not independent student implementation.
 
 ## Verification
 

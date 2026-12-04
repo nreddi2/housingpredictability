@@ -57,7 +57,6 @@ def main():
         assert len(cols)==12
         np.testing.assert_allclose(row.value_to_income,raw.loc[row.unique_id,cols].astype(float).mean()/published)
     assert a.groupby('unique_id').year.apply(set).map(lambda s:s=={2019,2024}).all()
-    # Fixed exact-dollar boundary behavior is a reproducibility requirement.
     assert groups.loc[groups.income_2019.eq(43597),'income_group'].eq('Lower').all()
     assert groups.loc[groups.income_2019.eq(50558),'income_group'].eq('Middle').all()
     record={'status':'passed','source_files_checked':len(manifest),'counties':len(eligible),
