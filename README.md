@@ -45,7 +45,3 @@ The original 12 November 1 input files are held by the group. Copy them to data/
 The [development plan](config/panel_design.json) specifies the 92-county cohort, three ML regressors, statistical benchmarks, and 36 expanding monthly validation windows. The [final protocol](config/final_evaluation.md) was committed before examining the reserved outcomes. The code fits each model through the prior month, predicts one month ahead, and verifies the county-month keys and naive predictions against observed data. The [development summaries](results/development/) and [figures](report/figures/) document model selection and affordability. The development summaries and historical worksheets describe the earlier phase of the project.
 
 Dependencies include Nixtla MLForecast and StatsForecast. Zillow Research supplies ZHVI, Freddie Mac via FRED supplies MORTGAGE30US, and the Census Bureau supplies ACS five-year table B19013. See [the analysis walkthrough](docs/ANALYSIS_WALKTHROUGH.md) and raw manifest for data access and measurement limitations.
-
-## Student review
-
-The technical evaluation is complete. The group must confirm its sources in Atkins, complete its actual contribution statement and jointly review the report and AI disclosure before submission.
